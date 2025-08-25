@@ -1,0 +1,60 @@
+<div class="modal-header bg-primary text-white position-relative">
+  <h5 class="modal-title mb-0">
+    <i class="bi bi-person-fill me-2"></i>
+  {{ modal.isEditing ? 'Edit Customer' : 'Add Customer' }}
+  </h5>
+  <button type="button" class="btn btn-close-white" aria-label="Close" ng-click="modal.cancel()" style="position:absolute; top:8px; right:12px; font-size:2.2rem; background:transparent; border:none; color:white;">
+    &times;
+  </button>
+</div>
+
+<div class="modal-body">
+  <form name="customerForm" novalidate class="needs-validation">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="cust-id" class="form-label">ID</label>
+  <input id="cust-id" type="text" class="form-control" value="{{ modal.customer.id || 'New' }}"
+         ng-model="modal.customer.id" ng-readonly="modal.isEditing"> 
+      </div>
+
+      <div class="col-md-8">
+        <label for="cust-name" class="form-label">Name</label>
+  <input id="cust-name" type="text" class="form-control" value="{{ modal.customer.name || '' }}" 
+         ng-model="modal.customer.name" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="cust-email" class="form-label">Email</label> 
+  <input id="cust-email" type="email" class="form-control" value="{{ modal.customer.email || '' }}"
+         ng-model="modal.customer.email">
+      </div>
+
+      <div class="col-md-6">
+        <label for="cust-phone" class="form-label">Phone</label>
+  <input id="cust-phone" type="text" class="form-control" value ="{{ modal.customer.phone || '' }}"
+         ng-model="modal.customer.phone">
+      </div>
+      <div class="col-md-6">
+        <label for="cust-phone" class="form-label">Company</label>
+  <input id="cust-company" type="text" class="form-control" value="{{ modal.customer.company || '' }}"
+         ng-model="modal.customer.company">
+      </div>
+
+      <div class="col-md-6">
+        <label for="cust-address" class="form-label">Address</label>
+  <input id="cust-address" type="text" class="form-control" value="{{ modal.customer.address || '' }}"
+         ng-model="modal.customer.address">
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer d-flex justify-content-between">
+  <button class="btn btn-outline-secondary" ng-click="modal.cancel()">
+    <i class="bi bi-x-circle me-1"></i> Cancel
+  </button>
+  <button class="btn btn-success" ng-click="modal.save()">
+    <i class="bi bi-check-circle me-1"></i> Save
+  </button>
+</div>
+

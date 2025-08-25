@@ -1,0 +1,80 @@
+<!--
+project/
+│
+├── index.html
+├── app.js
+├── customerTable.html
+├── customerTable.js
+├── customerModal.html
+├── customerModal.js
+├── customer.php
+├── create_customer.php
+├── update_customer.php
+├── delete_customer.php
+└── customers.json
+-->
+<!DOCTYPE html>
+<html lang="en" ng-app="CustomerLookupApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Lookup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { padding: 20px; background: #f7f9fc; }
+    .loading { color: #6c757d; font-style: italic; }
+  </style>
+</head>
+<body ng-controller="CustomerCtrl as main" class="container">
+
+  <!-- Title + Add Customer -->
+  <div class="row" style="margin-bottom: 15px;">
+    <div class="col-sm-6">
+      <h3 style="margin-top: 0;">Customer Lookup</h3>
+    </div>
+    <div class="col-sm-6 text-right">
+      <button class="btn btn-success" ng-click="main.openCreateModal()" title="Add a new customer">
+        <span class="glyphicon glyphicon-plus"></span> Add Customer
+      </button>
+    </div>
+  </div>
+
+  <!-- Search + Reset -->
+  <div class="input-group" style="margin-bottom: 15px;">
+    <span class="input-group-addon">
+      <span class="glyphicon glyphicon-search"></span>
+    </span>
+    <input type="text" class="form-control" placeholder="Search..."
+           ng-model="main.query" ng-change="main.search()">
+    <span class="input-group-btn">
+      <button class="btn btn-warning" type="button" ng-click="main.loadCustomers()" title="Reset search">
+        <span class="glyphicon glyphicon-refresh"></span> Reset
+      </button>
+    </span>
+  </div>
+
+  <!-- Loading indicator -->
+  <div ng-if="main.loading" class="loading mb-2">Loading customers...</div>
+
+  <!-- Table Directive -->
+  <customer-table customers="main.customers"
+                  on-edit="main.openEditModal(customer)"
+                  on-delete="main.deleteCustomer(customer)">
+  </customer-table>
+
+  <!-- AngularJS & UI Bootstrap -->
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular.js"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular-animate.js"></script>
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular-sanitize.js"></script>
+  <script src="//angular-ui.github.io/bootstrap/ui-bootstrap-tpls-2.5.0.js"></script>
+
+  <!-- App & Components -->
+  <script src="app.js"></script>
+  <script src="customerTable.js"></script>
+  <script src="customerModal.js"></script>
+
+</body>
+</html>
